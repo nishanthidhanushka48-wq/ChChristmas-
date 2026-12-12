@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b16">
+<title>Magical Christmas 2026 🎄</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ background:radial-gradient(circle at top,#17543a,#071b16 75%);
+ color:white;
+ font-family:Georgia,serif;
+ text-align:center;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+.lights{
+ height:12px;
+ background:repeating-linear-gradient(90deg,
+ #ffdf70 0 12px,transparent 12px 35px,
+ #ff5555 35px 47px,transparent 47px 70px);
+ box-shadow:0 0 15px gold;
+ position:fixed;top:0;width:100%;z-index:10;
+}
+
+main{
+ padding:65px 18px 40px;
+ max-width:650px;
+ margin:auto;
+ position:relative;
+ z-index:2;
+}
+
+.gold{color:#ffdf91}
+
+.tree{
+ font-size:105px;
+ animation:glow 2s infinite alternate;
+ filter:drop-shadow(0 0 20px gold);
+}
+
+h1{
+ font-size:clamp(38px,10vw,65px);
+ color:#ffe29a;
+ margin:12px 0;
+ text-shadow:0 0 20px #e4b84f;
+}
+
+.subtitle{
+ color:#d9f1df;
+ line-height:1.8;
+ margin:15px auto 25px;
+}
+
+.card{
+ background:rgba(255,255,255,.08);
+ border:1px solid rgba(255,223,145,.5);
+ border-radius:20px;
+ padding:25px 18px;
+ margin:22px 0;
+ backdrop-filter:blur(10px);
+ box-shadow:0 10px 35px #0005;
+}
+
+h2{color:#ffdf91;margin-bottom:18px}
+
+.timer{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:8px;
+ margin-top:18px;
+}
+
+.time{
+ background:#ffffff12;
+ border:1px solid #ffdf9170;
+ border-radius:12px;
+ padding:14px 4px;
+}
+
+.time strong{
+ display:block;
+ color:#ffdf91;
+ font-size:27px;
+}
+
+.time span{font-size:11px;color:#ddd}
+
+button{
+ padding:13px 22px;
+ margin:8px 4px;
+ border:0;
+ border-radius:30px;
+ background:linear-gradient(135deg,#ffe7a0,#d69b36);
+ color:#163421;
+ font-weight:bold;
+ font-size:14px;
+ cursor:pointer;
+ transition:.3s;
+}
+
+button:hover{transform:scale(1.06)}
+
+input{
+ width:90%;
+ max-width:300px;
+ padding:13px;
+ border:1px solid #ffe1a0;
+ border-radius:12px;
+ background:#ffffff15;
+ color:white;
+ text-align:center;
+ font-size:16px;
+ margin:12px 0;
+}
+
+input::placeholder{color:#ddd}
+
+#personalMessage{
+ color:#ffe5a3;
+ line-height:1.8;
+ margin-top:15px;
+}
+
+.gift{
+ font-size:85px;
+ cursor:pointer;
+ display:inline-block;
+ animation:bounce 1.5s infinite;
+}
+
+#surprise{
+ display:none;
+ margin-top:18px;
+ color:#ffe5a3;
+ line-height:1.8;
+ animation:appear 1s;
+}
+
+.fire{
+ font-size:40px;
+ animation:flicker .7s infinite alternate;
+}
+
+.footer{
+ color:#b7d3c1;
+ font-size:12px;
+ margin-top:30px;
+}
+
+.snow{
+ position:fixed;
+ top:-20px;
+ color:white;
+ pointer-events:none;
+ z-index:3;
+ animation:fall linear forwards;
+}
+
+#confetti{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:20;
+ width:100%;
+ height:100%;
+}
+
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+@keyframes glow{
+ to{transform:scale(1.08)}
+}
+@keyframes bounce{
+ 50%{transform:translateY(-12px)}
+}
+@keyframes flicker{
+ to{transform:scale(1.15);filter:brightness(1.5)}
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:380px){
+ .time strong{font-size:21px}
+ .card{padding:20px 12px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="lights"></div>
+<canvas id="confetti"></canvas>
+
+<main>
+
+<p class="gold">✦ SEASON OF JOY ✦</p>
+
+<div class="tree">🎄</div>
+
+<h1>Merry Christmas!</h1>
+
+<p class="subtitle">
+May your Christmas be filled with love,
+happiness, peace and magical memories.
+</p>
+
+<!-- COUNTDOWN -->
+<section class="card">
+<h2>🎅 Christmas Countdown</h2>
+<p>Countdown to December 25, 2026</p>
+
+<div class="timer">
+ <div class="time"><strong id="days">00</strong><span>Days</span></div>
+ <div class="time"><strong id="hours">00</strong><span>Hours</span></div>
+ <div class="time"><strong id="minutes">00</strong><span>Minutes</span></div>
+ <div class="time"><strong id="seconds">00</strong><span>Seconds</span></div>
+</div>
+<p id="countdownText" class="gold" style="margin-top:15px"></p>
+</section>
+
+<!-- PERSONALIZED WISH -->
+<section class="card">
+<h2>❤️ Create Your Wish</h2>
+<p>Enter your name below</p>
+
+<input id="name" placeholder="Enter your name..." maxlength="35">
+
+<br>
+<button onclick="makeWish()">Create My Wish ✨</button>
+
+<p id="personalMessage"></p>
+</section>
+
+<!-- GIFT BOX -->
+<section class="card">
+<h2>🎁 A Christmas Surprise</h2>
+<p>Tap the gift box to open your surprise!</p>
+
+<div class="gift" onclick="openGift()">🎁</div>
+
+<div id="surprise">
+<h2>✨ Surprise! ✨</h2>
+<p>
+You are special! May your life sparkle
+with happiness, love and endless blessings.
+Merry Christmas! ❤️
+</p>
+</div>
+</section>
+
+<!-- MUSIC -->
+<section class="card">
+<h2>🎵 Christmas Music</h2>
+<p>Enjoy some festive music while exploring!</p>
+
+<button onclick="toggleMusic()" id="musicBtn">
+▶ Play Music
+</button>
+
+<audio id="music" loop>
+<source src="christmas-music.mp3" type="audio/mpeg">
+</audio>
+<p id="musicStatus" class="gold"></p>
+</section>
+
+<!-- FIREPLACE -->
+<section class="card">
+<h2>🔥 Christmas Fireplace</h2>
+<div class="fire">🔥</div>
+<p>Warm wishes and cozy Christmas nights!</p>
+</section>
+
+<!-- CELEBRATION -->
+<section class="card">
+<h2>🎊 Let's Celebrate!</h2>
+<p>Make this Christmas magical!</p>
+
+<button onclick="celebrate()">Launch Confetti 🎉</button>
+<button onclick="shareWish()">Share on WhatsApp 💚</button>
+</section>
+
+<div class="footer">
+Made with ❤️ for Christmas 2026
+<br><br>
+✦ Merry Christmas & Happy New Year ✦
+</div>
+
+</main>
+
+<script>
+
+// COUNTDOWN
+function updateCountdown(){
+ const target=new Date("December 25, 2026 00:00:00").getTime();
+ const now=Date.now();
+ const distance=target-now;
+
+ if(distance<=0){
+  ["days","hours","minutes","seconds"].forEach(
+   id=>document.getElementById(id).textContent="00"
+  );
+  document.getElementById("countdownText").textContent=
+   "🎄 Merry Christmas! 🎄";
+  return;
+ }
+
+ document.getElementById("days").textContent=
+  Math.floor(distance/86400000);
+
+ document.getElementById("hours").textContent=
+  Math.floor(distance%86400000/3600000);
+
+ document.getElementById("minutes").textContent=
+  Math.floor(distance%3600000/60000);
+
+ document.getElementById("seconds").textContent=
+  Math.floor(distance%60000/1000);
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+// PERSONALIZED WISH
+function makeWish(){
+ const name=document.getElementById("name").value.trim();
+
+ if(!name){
+  alert("Please enter your name!");
+  return;
+ }
+
+ document.getElementById("personalMessage").innerHTML=
+ `🎄 Merry Christmas, <b>${escapeHTML(name)}</b>!<br>
+ May all your dreams come true.
+ Wishing you a wonderful Christmas! ❤️`;
+
+ celebrate();
+}
+
+function escapeHTML(value){
+ return value.replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+// GIFT SURPRISE
+function openGift(){
+ document.getElementById("surprise").style.display="block";
+ celebrate();
+}
+
+// MUSIC
+let musicPlaying=false;
+
+function toggleMusic(){
+ const music=document.getElementById("music");
+
+ if(musicPlaying){
+  music.pause();
+  musicPlaying=false;
+  document.getElementById("musicBtn").textContent="▶ Play Music";
+  document.getElementById("musicStatus").textContent="Music paused";
+ }else{
+  music.play().then(()=>{
+   musicPlaying=true;
+   document.getElementById("musicBtn").textContent="⏸ Pause Music";
+   document.getElementById("musicStatus").textContent="🎶 Playing music";
+  }).catch(()=>{
+   document.getElementById("musicStatus").textContent=
+    "Add christmas-music.mp3 to the same folder to play music.";
+  });
+ }
+}
+
+// SNOW
+function createSnow(){
+ const snow=document.createElement("div");
+ snow.className="snow";
+ snow.textContent=Math.random()>.5?"❄":"✦";
+ snow.style.left=Math.random()*100+"vw";
+ snow.style.fontSize=(Math.random()*14+8)+"px";
+ snow.style.opacity=Math.random();
+ snow.style.animationDuration=(Math.random()*5+5)+"s";
+ document.body.appendChild(snow);
+ setTimeout(()=>snow.remove(),11000);
+}
+setInterval(createSnow,180);
+
+// CONFETTI
+const canvas=document.getElementById("confetti");
+const ctx=canvas.getContext("2d");
+let particles=[];
+let running=false;
+
+function resize(){
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+}
+resize();
+window.addEventListener("resize",resize);
+
+function celebrate(){
+ const colors=["#ffdf70","#ff5555","#fff","#00ff99","#ff69b4"];
+
+ for(let i=0;i<180;i++){
+  particles.push({
+   x:Math.random()*canvas.width,
+   y:-Math.random()*canvas.height*.5,
+   size:Math.random()*7+3,
+   speed:Math.random()*4+2,
+   angle:Math.random()*6,
+   color:colors[Math.floor(Math.random()*colors.length)]
+  });
+ }
+
+ if(!running){
+  running=true;
+  animate();
+ }
+}
+
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ particles.forEach(p=>{
+  p.y+=p.speed;
+  p.x+=Math.sin(p.angle)*2;
+  p.angle+=.05;
+  ctx.fillStyle=p.color;
+  ctx.save();
+  ctx.translate(p.x,p.y);
+  ctx.rotate(p.angle);
+  ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size);
+  ctx.restore();
+ });
+
+ particles=particles.filter(p=>p.y<canvas.height+20);
+
+ if(particles.length){
+  requestAnimationFrame(animate);
+ }else{
+  running=false;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+ }
+}
+
+// WHATSAPP SHARE
+function shareWish(){
+ const name=document.getElementById("name").value.trim();
+ const message=name
+ ? `Merry Christmas ${name}! 🎄❤️ Wishing you happiness, love and peace!`
+ : "Merry Christmas! 🎄❤️ Wishing you happiness, love and peace!";
+
+ const url=location.href;
+ const shareText=message+" "+url;
+
+ window.open(
+  "https://wa.me/?text="+encodeURIComponent(shareText),
+  "_blank"
+ );
+}
+
+</script>
+</body>
+</html>
